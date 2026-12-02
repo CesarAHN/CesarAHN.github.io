@@ -1,28 +1,26 @@
-# César Huamaní — Portafolio profesional
+# César Anderson Huamaní Ninahuanca
 
-Sitio web personal de economía aplicada, investigación cuantitativa y ciencia de datos.
+### Economía aplicada | Investigación cuantitativa | Ciencia de datos
 
-**URL prevista:** https://cesarahn.github.io/
+Repositorio de mi sitio web personal y portafolio profesional, dedicado a la difusión de investigaciones, proyectos y aplicaciones de la ciencia de datos.
 
-## Publicar en GitHub Pages
-1. Abrir **Settings → Pages** en este repositorio.
-2. En **Build and deployment**, elegir **Deploy from a branch**.
-3. Elegir la rama **main** y la carpeta **/(root)**. Guardar.
-4. Comprobar la web una vez que GitHub indique que está publicada.
+**Sitio web:** [cesarahn.github.io](https://cesarahn.github.io/)
 
-## Archivos
-- `index.html`: estructura y textos de la página.
-- `styles.css`: estilos, diseño y vista móvil.
-- `script.js`: menú y detalles de interacción.
-- `favicon.svg`: icono de pestaña.
-- `.nojekyll`: indica a GitHub Pages que publique los archivos directamente.
+## Contenido
 
-## Personalización pendiente
-- **Fotografía:** actualmente se muestra el avatar público de GitHub. Para usar una fotografía definitiva, guardar la foto autorizada como `foto.jpg` en la raíz y sustituir en `index.html` el valor del atributo `src` de `id="portrait-photo"` por `foto.jpg`.
-- **Proyectos:** las tarjetas actuales son descripciones de áreas de trabajo, no resultados ni publicaciones oficiales. Enlazar proyectos públicos cuando se seleccionen.
-- **Formación, CV y contacto:** agregar solo la información profesional que se decida hacer pública.
-- **Literatura:** la sección se encuentra marcada como «Próximamente». Más adelante enlazará al repositorio secundario.
+- **Investigaciones:** estudios publicados sobre educación superior, políticas públicas y análisis cuantitativo.
+- **Proyectos personales:** aplicaciones estadísticas, programación y análisis de datos.
+- **Difusión académica:** presentaciones de investigaciones.
+- **Experiencia profesional:** trayectoria laboral y competencias técnicas.
+- **Literatura y opinión:** reflexiones, interpretaciones y comentarios sobre las obras que leo.
 
-**Tecnología:** HTML, CSS y JavaScript puro; sin frameworks, licencias comerciales ni servicios pagos.
+## Tecnologías
 
-**Diseño:** implementación original con estética de portafolio contemporáneo y paleta azul profundo/turquesa; no contiene código ni archivos de la plantilla GoFolium.
+Sitio web desarrollado con HTML, CSS y JavaScript, con diseño adaptable a dispositivos móviles y alojado en GitHub Pages.
+
+## Enlaces
+
+- [Portafolio profesional](https://cesarahn.github.io/)
+- [Google Scholar](https://scholar.google.com/citations?user=XSnaCB8AAAAJ&hl=es)
+- [GitHub](https://github.com/CesarAHN)
+- [Reflexiones literarias](https://cesarahn.github.io/lecturas/)
