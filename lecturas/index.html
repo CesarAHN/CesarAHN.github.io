@@ -103,7 +103,9 @@
     .writing-area{background:var(--paper);border:1px solid var(--line);padding:35px 40px;display:flex;align-items:center;justify-content:space-between;gap:25px}
     .writing-area h3{font:400 clamp(21px,2.5vw,30px)/1.35 var(--serif);color:var(--forest);margin:10px 0 9px}
     .writing-area p{font-size:13px;line-height:1.9;color:var(--muted);margin:0;max-width:630px}
-    .writing-area .marker{flex-shrink:0;width:90px;height:90px;border:1px solid #a0b1a2;display:grid;place-items:center;border-radius:50%;font:italic 45px var(--serif);color:var(--rust);transform:rotate(9deg)}
+    .writing-area .review-cover{flex:0 0 auto;width:clamp(86px,11vw,120px);display:block;line-height:0}
+    .review-cover img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;filter:drop-shadow(0 5px 9px #243b3626);transition:transform .2s}
+    .review-cover:hover img{transform:translateY(-2px)}
     .archive{background:#f0f2e9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .book-list{border-top:2px solid var(--forest)}
     .book-row{display:grid;grid-template-columns:73px minmax(0,1fr) minmax(130px,220px) 135px;align-items:center;gap:22px;padding:25px 10px;border-bottom:1px solid var(--line);transition:background .15s}
@@ -148,7 +150,9 @@
       .section-head{display:block}
       .section-head .section-note{margin:15px 0 0}
       .writing-area{padding:25px 22px;align-items:start}
-      .writing-area .marker{display:none}
+      .writing-area .review-cover{width:72px;align-self:center}
+      .writing-area{gap:15px}
+      .writing-area > div:first-child{min-width:0}
       .book-row{grid-template-columns:37px 1fr;gap:12px;padding:20px 4px}
       .book-title{font-size:20px}
       .book-author{grid-column:2;grid-row:auto;margin:-5px 0 0}
@@ -202,7 +206,7 @@
             <p>Una lectura personal del cuento de Fiódor Dostoievski: la indiferencia ante la vida, la compasión, el sufrimiento y la posibilidad de ser felices.</p>
             <a class="preview-link" href="el-sueno-de-un-hombre-ridiculo/">Leer reseña <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="marker" aria-hidden="true">01.</div>
+          <a class="review-cover" href="el-sueno-de-un-hombre-ridiculo/"><img src="https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.jpg" alt="Portada de El sueño de un hombre ridículo, Bobok y La sumisa, de Fiódor Dostoievski, Alianza Editorial" width="120" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
         </div>
         <div class="writing-area" style="margin-top:18px">
           <div>
@@ -211,7 +215,7 @@
             <p>Una reflexión sobre el relato de Marguerite Duras: la imposibilidad de amar por voluntad, el amor corporal y la necesidad de ser amado.</p>
             <a class="preview-link" href="el-mal-de-la-muerte/">Leer reseña <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="marker" aria-hidden="true">02.</div>
+          <a class="review-cover" href="el-mal-de-la-muerte/"><img src="https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg" alt="Portada de El hombre sentado en el pasillo y El mal de la muerte, de Marguerite Duras, colección Fábula de Tusquets Editores" width="120" height="189" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
         </div>
       </div>
     </section>
