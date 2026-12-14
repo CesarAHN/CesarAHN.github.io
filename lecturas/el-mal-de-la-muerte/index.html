@@ -134,7 +134,9 @@
     .article-artwork + .reading-layout{padding-top:42px}
     .article-warning{font-size:12px;color:#765039;padding:10px 0}
     .published-link{display:inline-block;border-bottom:1px solid var(--rust);padding-bottom:3px}
-    .aside{position:sticky;top:24px;border:1px solid var(--line);background:#d7e2d5;padding:25px 22px}
+    .reading-sidebar{position:sticky;top:24px;min-width:0}
+    .book-cover-side{margin:24px 0 0;text-align:center}
+    .aside{border:1px solid var(--line);background:#d7e2d5;padding:25px 22px}
     .aside-label{font:700 10px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--rust)}
     .aside h2{font:400 26px/1.22 var(--serif);letter-spacing:-.035em;color:var(--forest);margin:13px 0 20px}
     .info-row{border-top:1px solid #b4c6b6;padding:12px 0}
@@ -166,7 +168,8 @@
       .reading-layout{grid-template-columns:1fr;gap:23px;padding:40px 0 45px}
       .prose{font-size:15px;line-height:2}
       .prose blockquote p{font-size:13px}
-      .aside{position:static;grid-row:1;padding:19px 20px}
+      .reading-sidebar{position:static;grid-row:1}
+      .aside{padding:19px 20px}
       .aside h2{font-size:21px;margin:8px 0 14px}
       .aside .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
       .aside .info-row{padding:9px 0}
@@ -196,9 +199,7 @@
         <div class="byline"><span>Marguerite Duras · Relato</span><span class="sep" aria-hidden="true">·</span><span>Reseña de César Huamaní Ninahuanca</span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-13">13 de diciembre de 2026</time></div>
       </div>
     </section>
-    <figure class="wrap book-cover" style="margin:28px auto 0;text-align:center">
-      <img src="https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg" alt="Portada de El hombre sentado en el pasillo y El mal de la muerte, de Marguerite Duras, colección Fábula de Tusquets Editores" width="160" height="252" style="display:block;width:min(100%,160px);height:auto;margin-inline:auto;box-shadow:0 8px 24px #243b3626" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-    </figure>
+    
     <div class="wrap reading-layout">
       <article class="prose" aria-label="Reseña de El mal de la muerte">
         <p>¿Qué es el mal de la muerte? En el relato, Duras nos da a entender que este mal consiste en no saber amar. Incluso nos advierte que el amor no surge por mandato ni por el simple hecho de querer amar. El amor puede surgir de cualquier cosa, menos de la voluntad de hacerlo.</p>
@@ -222,6 +223,7 @@
         <p>Quizá para usted el hombre no amó, quizá para usted el sexo no constituye una forma de amor. En este punto, quisiera señalar lo que menciona Pausanias en <em>El banquete</em> de Platón, cuando distingue el amor vulgar como aquel que privilegia el cuerpo sobre el alma. Quizá el hombre de nuestro relato solo pudo amar de esa manera, de la forma más elemental, más animal: a través del sexo. Quizá nunca pudo ascender por aquella escalera del amor que nos describe Sócrates, a través de las enseñanzas de Diotima, y trascender la belleza del cuerpo para llegar a amar la belleza del alma.</p>
         <p>Quizá, desde la concepción del amor que tiene la mujer, el hombre efectivamente padecía del mal de la muerte, porque para ella el amor no se reduce al sexo, sino que trasciende lo carnal. O quizá, simplemente, el sexo no es más que aquello que Gabriel García Márquez nos describe en su novela <em>Memoria de mis putas tristes</em>: <em>“El sexo es el consuelo que uno tiene cuando no le alcanza el amor”.</em></p>
       </article>
+      <div class="reading-sidebar">
       <aside class="aside" aria-label="Ficha del libro">
         <div class="aside-label">Ficha de la obra</div>
         <h2>El mal de la muerte</h2>
@@ -233,6 +235,10 @@
         </dl>
         
       </aside>
+      <figure class="book-cover-side">
+      <img src="https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg" alt="Portada de El hombre sentado en el pasillo y El mal de la muerte, de Marguerite Duras, colección Fábula de Tusquets Editores" width="160" height="252" style="display:block;width:min(100%,160px);height:auto;margin-inline:auto;box-shadow:0 8px 24px #243b3626" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    </figure>
+      </div>
     </div>
     <section class="wrap comments-section" id="comentarios" aria-labelledby="comentarios-title">
       <div class="comments-inner">
