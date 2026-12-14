@@ -177,6 +177,20 @@
       .footer-inner{flex-direction:column}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  
+    .more-reviews{border-top:1px solid var(--line);padding:38px 0 44px}
+    .more-reviews h2{font:400 clamp(26px,3.5vw,36px)/1.35 var(--serif);letter-spacing:-.035em;color:var(--forest);margin:0 0 22px}
+    .more-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .more-review-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--paper);border:1px solid var(--line);padding:22px;text-decoration:none;transition:border-color .2s}
+    .more-review-card:hover{border-color:var(--rust)}
+    .more-review-copy{min-width:0}
+    .more-review-date{font:700 9px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+    .more-review-card h3{font:400 clamp(18px,2.1vw,23px)/1.4 var(--serif);color:var(--forest);margin:8px 0}
+    .more-review-card p{font:400 12px/1.75 var(--sans);color:var(--muted);margin:0 0 10px}
+    .more-review-action{font:700 11px/1.5 var(--sans);color:var(--forest);border-bottom:1px solid var(--rust);padding-bottom:4px}
+    .more-review-card img{width:76px;max-width:26%;height:auto;flex-shrink:0;box-shadow:0 5px 10px #243b3626}
+    @media(max-width:760px){.more-review-list{grid-template-columns:1fr}.more-review-card{padding:17px;gap:14px}.more-review-card img{width:64px}}
+    @media(prefers-reduced-motion:reduce){.more-review-card{transition:none}}
   </style>
 </head>
 <body>
@@ -265,6 +279,65 @@
         </div>
       </div>
     </section>
+    <section class="wrap more-reviews" aria-labelledby="more-reviews-title">
+      <h2 id="more-reviews-title">Otras reseñas</h2>
+      <div class="more-review-list" id="more-review-list">
+        <a class="more-review-card" href="../el-sueno-de-un-hombre-ridiculo/">
+          <div class="more-review-copy">
+            <span class="more-review-date">19 de noviembre de 2026</span>
+            <h3>El sueño de un hombre ridículo</h3>
+            <p>Una lectura personal del cuento de Fiódor Dostoievski: la indiferencia ante la vida, la compasión, el sufrimiento y la posibilidad de ser felices.</p>
+            <span class="more-review-action">Leer reseña ↗</span>
+          </div>
+          <img src="https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.jpg" alt="Portada de El sueño de un hombre ridículo, Bobok y La sumisa, de Fiódor Dostoievski, Alianza Editorial" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        </a>
+      </div>
+    </section>
+    <script>
+    (() => {
+      const list = document.getElementById("more-review-list");
+      if (!list) return;
+      const home = new URL("../", location.href);
+      const normalize = p => p.replace(/index\.html$/, "").replace(/\/?$/, "/");
+      const current = normalize(location.pathname);
+      fetch(home.href).then(response => {
+        if (!response.ok) throw new Error("Índice no disponible");
+        return response.text();
+      }).then(html => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const fragment = document.createDocumentFragment();
+        const add = (parent, tag, cls, value) => {
+          const node = document.createElement(tag);
+          if (cls) node.className = cls;
+          if (value) node.textContent = value;
+          parent.append(node);
+          return node;
+        };
+        for (const entry of doc.querySelectorAll("#resenas .writing-area")) {
+          const link = entry.querySelector("h3 a");
+          if (!link) continue;
+          const url = new URL(link.getAttribute("href"), home);
+          if (url.origin !== location.origin || !url.pathname.startsWith(home.pathname) || normalize(url.pathname) === current) continue;
+          const card = add(fragment, "a", "more-review-card");
+          card.href = url.href;
+          const copy = add(card, "div", "more-review-copy");
+          add(copy, "span", "more-review-date", entry.querySelector(".aside-label")?.textContent.trim());
+          add(copy, "h3", "", link.textContent.trim());
+          add(copy, "p", "", entry.querySelector("p")?.textContent.trim());
+          add(copy, "span", "more-review-action", "Leer reseña ↗");
+          const cover = entry.querySelector(".review-cover img");
+          if (cover) {
+            const source = new URL(cover.getAttribute("src"), home);
+            if (source.protocol === "https:" || source.origin === location.origin) {
+              const img = add(card, "img", "");
+              img.src = source.href; img.alt = cover.alt; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+            }
+          }
+        }
+        if (fragment.childElementCount) list.replaceChildren(fragment);
+      }).catch(() => {});
+    })();
+    </script>
     <div class="wrap end-links"><a href="../">← Volver al blog</a><a href="../#resenas">Ver reseñas ↗</a></div>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> · Reflexiones literarias · César Huamaní Ninahuanca</span><a href="../../">Portafolio profesional ↗</a></div></footer>
