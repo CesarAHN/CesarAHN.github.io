@@ -36,7 +36,7 @@ jobs:
                       error=sum(abs(a-b) for a,b in zip(expected,pixels))/len(expected)
                       ratio=abs((im.width/im.height)/(size[0]/size[1])-1)
                       print(name,im.format,im.size,'mean color deviation',round(error,2), 'aspect deviation',round(ratio,3))
-                      if error<=18 and ratio<=0.08 and (best is None or error<best[0]):
+                      if error<=25 and ratio<=0.08 and (best is None or im.width*im.height > best[2].width*best[2].height or (im.width*im.height == best[2].width*best[2].height and error<best[0])):
                           best=(error,data,im)
                   except Exception as e:
                       print(type(e).__name__,str(e))
