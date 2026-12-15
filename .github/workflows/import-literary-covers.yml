@@ -1,0 +1,39 @@
+name: Import literary cover files
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-literary-covers.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify covers against supplied files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/images/libros
+          fetch_verified() {
+            local expected="$1" output="$2"; shift 2
+            local url accept tmp
+            tmp=$(mktemp)
+            for url in "$@"; do
+              for accept in 'image/webp,image/apng,image/*,*/*;q=0.8' 'image/jpeg,image/*,*/*;q=0.8' '*/*'; do
+                if curl -fsSL --max-time 20 --retry 1 -A 'Mozilla/5.0' -H "Accept: $accept" "$url" -o "$tmp" && echo "$expected  $tmp" | sha256sum -c --status; then
+                  mv "$tmp" "$output"
+                  return 0
+                fi
+              done
+            done
+            rm -f "$tmp"
+            echo "Could not obtain a byte-identical copy of $output" >&2
+            return 1
+          }
+          fetch_verified 2ea40c2e1e941beb7bffd0a769a9a11f6eb79d92f839a054e34f90695245a310 assets/images/libros/el-mal-de-la-muerte.jpg 'https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg' 'https://cdn.agapea.com/Tusquets-Editores/El-hombre-sentado-en-el-pasillo-y-El-mal-de-la-muerte-i1n2064963.jpg'
+          fetch_verified bf32c1598e7c72bd9ca07419d4bb18ff5601800156f6940cc4ff85f1441fb644 assets/images/libros/el-sueno-de-un-hombre-ridiculo.webp 'https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.jpg' 'https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.webp'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/images/libros/
+          git diff --cached --quiet || { git commit -m 'Store verified literary covers locally'; git push; }
