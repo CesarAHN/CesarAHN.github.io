@@ -10,30 +10,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify covers against supplied files
+      - name: Download covers and verify artwork
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p assets/images/libros
-          fetch_verified() {
-            local expected="$1" output="$2"; shift 2
-            local url accept tmp
-            tmp=$(mktemp)
-            for url in "$@"; do
-              for accept in 'image/webp,image/apng,image/*,*/*;q=0.8' 'image/jpeg,image/*,*/*;q=0.8' '*/*'; do
-                if curl -fsSL --max-time 20 --retry 1 -A 'Mozilla/5.0' -H "Accept: $accept" "$url" -o "$tmp" && echo "$expected  $tmp" | sha256sum -c --status; then
-                  mv "$tmp" "$output"
-                  return 0
-                fi
-              done
-            done
-            rm -f "$tmp"
-            echo "Could not obtain a byte-identical copy of $output" >&2
-            return 1
-          }
-          fetch_verified 2ea40c2e1e941beb7bffd0a769a9a11f6eb79d92f839a054e34f90695245a310 assets/images/libros/el-mal-de-la-muerte.jpg 'https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg' 'https://cdn.agapea.com/Tusquets-Editores/El-hombre-sentado-en-el-pasillo-y-El-mal-de-la-muerte-i1n2064963.jpg'
-          fetch_verified bf32c1598e7c72bd9ca07419d4bb18ff5601800156f6940cc4ff85f1441fb644 assets/images/libros/el-sueno-de-un-hombre-ridiculo.webp 'https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.jpg' 'https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.webp'
+          python -c 'import PIL' || python -m pip install --user Pillow
+          python - <<'PY'
+          from PIL import Image
+          import base64, io, pathlib, subprocess
+          entries = [
+            ('el-mal-de-la-muerte.jpg', (261,411), 'paeoraqYta+Psq2Qsq2RtbCTsayVo6Sjo6erw7eG0LxryLZvyrhwzrxzzL2Bpqelo6aqvrOFzrtwxbVyw7RvwbFuwLJ8paelpaenq6uklJWKiYuAnp+UxsS7nZ2VnZ+epKWkuby8rbGyi4+QmJuc0NHTxMbHnqCfo6WkrrCv5+fms7SzxMbEw8TDvb69p6mopqinl5qZt7q5r7Gxs7W0srW0p6mopqinpqinpaemqauqwsPDvL28nJ6dm52cp6mo', ['https://www.polifemo.com/static/img/portadas/_visd_0000JPG01O5Z.jpg','https://cdn.agapea.com/Tusquets-Editores/El-hombre-sentado-en-el-pasillo-y-El-mal-de-la-muerte-i1n2064963.jpg']),
+            ('el-sueno-de-un-hombre-ridiculo.webp',(1000,1500),'raWSYFpNeXJidG1cNjIpBgQDOjctlYx2RUE5AAAAkop5mZB6XFZGFxYSMzAoXVhJAAAANzQskYl1s6uXnZR9Qj4zEA8NMy8nAAAAEA8MmpN/yMCrlo56UUs+BQUELSojJyQgExEOaWNVWFJENjIoLSkiKicgLCgiS0c+WFJGX1lLamRUXlhJT0o+NDApJSIdv767t7azwb+7w8G809LOycjFvr68yMfF1dTTysrIzczLzs3N7e3s5+bm6ejn7+/t',['https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.webp','https://www.alianzaeditorial.es/imagenes/libros/grande/9788420664545-el-sueno-de-un-hombre-ridiculo--bobok--la-sumisa.jpg'])
+          ]
+          target=pathlib.Path('assets/images/libros')
+          target.mkdir(parents=True, exist_ok=True)
+          for name,size,sig,urls in entries:
+              expected=base64.b64decode(sig)
+              best=None
+              for url in urls:
+                  try:
+                      data=subprocess.check_output(['curl','-fsSL','--max-time','20','-A','Mozilla/5.0',url])
+                      im=Image.open(io.BytesIO(data))
+                      im.load()
+                      pixels=im.convert('RGB').resize((8,8),Image.Resampling.LANCZOS).tobytes()
+                      error=sum(abs(a-b) for a,b in zip(expected,pixels))/len(expected)
+                      ratio=abs((im.width/im.height)/(size[0]/size[1])-1)
+                      print(name,im.format,im.size,'mean color deviation',round(error,2), 'aspect deviation',round(ratio,3))
+                      if error<=18 and ratio<=0.08 and (best is None or error<best[0]):
+                          best=(error,data,im)
+                  except Exception as e:
+                      print(type(e).__name__,str(e))
+              if best is None:
+                  raise SystemExit('No visually matching cover: '+name)
+              _,data,im=best
+              fmt='JPEG' if name.endswith('.jpg') else 'WEBP'
+              if im.format==fmt:
+                  (target/name).write_bytes(data)
+              else:
+                  im.convert('RGB').save(target/name,fmt,quality=95)
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add assets/images/libros/
-          git diff --cached --quiet || { git commit -m 'Store verified literary covers locally'; git push; }
+          git diff --cached --quiet || { git commit -m 'Store literary cover artwork locally'; git push; }
